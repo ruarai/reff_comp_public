@@ -3,7 +3,6 @@
 #
 #   Rscript R/example_forecast.R
 #
-# Requires CmdStan (see README). Fitting takes roughly an hour on 4 cores.
 
 source("R/functions.R")
 

@@ -67,6 +67,11 @@ cmdstanr::install_cmdstan()
 
 Run all scripts from the repository root (for example, by opening `periodicgpcast.Rproj`).
 
+## Quick example
+
+[R/example_forecast.R](R/example_forecast.R) fits the model to a single series and plots a 28-day forecast. To try another series, change `x_location`, `x_pathogen`, `x_target` or `origin_date` at the top of the script.
+
+
 ## Reproducing the figures and tables
 
 Each script in [R/paper/](R/paper/) writes one figure or table to `paper_figures/` or `paper_figures/supp/`, using only the included files:
