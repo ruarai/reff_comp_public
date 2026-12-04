@@ -55,3 +55,25 @@ ggplot() +
        title = str_c(x_location, " ", x_pathogen, " forecast from ", origin_date)) +
   theme_minimal()
 
+
+# Produce the full set of outputs and diagnostic plots as in R/forecast_renewal.R,
+# written to results/example/<origin_date>/:
+#   - fit object (.rds) and training data (_training_counts.parquet)
+#   - forecast trajectories (_forecast-trajectories.parquet)
+#   - plots of R(t) components and latent infections, the 28-day forecast,
+#     holiday effects, and MCMC diagnostics (histograms, traces and pairs)
+results_dir <- "results/example"
+round_id <- as.character(origin_date)
+job_name <- str_c(x_pathogen, "_", x_location, "_", x_target)
+
+fs::dir_create(fs::path(results_dir, round_id))
+
+fit$save_object(str_c(results_dir, "/", round_id, "/", job_name, ".rds"))
+arrow::write_parquet(training_counts, str_c(results_dir, "/", round_id, "/", job_name, "_training_counts.parquet"))
+
+write_forecast_file(round_id, x_pathogen, x_location, x_target, results_dir)
+
+make_fit_plots(round_id, x_pathogen, x_location, x_target, results_dir)
+
+print(str_c("Outputs written to ", fs::path(results_dir, round_id)))
+

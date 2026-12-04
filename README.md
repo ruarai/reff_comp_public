@@ -69,7 +69,7 @@ Run all scripts from the repository root (for example, by opening `periodicgpcas
 
 ## Quick example
 
-[R/example_forecast.R](R/example_forecast.R) fits the model to a single series and plots a 28-day forecast. To try another series, change `x_location`, `x_pathogen`, `x_target` or `origin_date` at the top of the script.
+[R/example_forecast.R](R/example_forecast.R) fits the model to a single series and plots a 28-day forecast. It also writes the same outputs as the full pipeline ([R/forecast_renewal.R](R/forecast_renewal.R)) to `results/example/<origin_date>/`: the fit object, forecast trajectories, and plots of the R(t) components, forecast, holiday effects and MCMC diagnostics. To try another series, change `x_location`, `x_pathogen`, `x_target` or `origin_date` at the top of the script.
 
 
 ## Reproducing the figures and tables
