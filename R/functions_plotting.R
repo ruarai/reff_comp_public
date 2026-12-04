@@ -44,8 +44,8 @@ plot_reff_components <- function(trajectory_data, origin_date, school_holidays, 
     
     scale_alpha_manual(values = alpha_vals) +
     
-    ggokabeito::scale_colour_okabe_ito(order = c(3, 5, 6)) +
-    ggokabeito::scale_fill_okabe_ito(order = c(3, 5, 6)) +
+    scale_colour_manual(values = c("#009E73", "#0072B2", "#D55E00")) +
+    scale_fill_manual(values = c("#009E73", "#0072B2", "#D55E00")) +
     
     scale_y_log10(breaks = c(0.66, 0.8, 1, 1.25, 1.5)) +
     
@@ -84,12 +84,12 @@ plot_latent_inf <- function(trajectory_data, training_counts, origin_date, schoo
     pammtools::geom_stepribbon(aes(x = date - 0.5, ymin = lower, ymax = upper,
                     group = quant, alpha = quant),
                 plot_quants,
-                fill = ggokabeito::palette_okabe_ito(1)) +
+                fill = "#E69F00") +
     
     pammtools::geom_stepribbon(aes(x = date - 0.5, ymin = lower, ymax = upper,
                     group = quant, alpha = quant),
                 plot_quants_delayed,
-                fill = ggokabeito::palette_okabe_ito(5)) +
+                fill = "#0072B2") +
     
     geom_line(aes(x = date, y = inf, group = .draw),
               alpha = 0.3,
@@ -130,7 +130,7 @@ plot_cases <- function(trajectory_data, training_counts, origin_date, school_hol
     
     pammtools::geom_stepribbon(aes(x = date - 0.5, ymin = lower, ymax = upper,
                     group = quant, alpha = quant),
-                fill = ggokabeito::palette_okabe_ito(5)) +
+                fill = "#0072B2") +
     
     geom_line(aes(x = date, y = cases, group = .draw),
               alpha = 0.3,
@@ -399,10 +399,10 @@ make_fit_plots <- function(round_id, x_pathogen, x_location, x_target, results_d
   ) |> 
     intersect(fit$metadata()$model_params)
   
-  p_hist <- mcmc_hist(posterior::subset_draws(draws, pars), pars = pars) +
+  p_hist <- bayesplot::mcmc_hist(posterior::subset_draws(draws, pars), pars = pars) +
     theme_bw()
   
-  p_trace <- mcmc_trace(posterior::subset_draws(draws, pars), pars = pars) +
+  p_trace <- bayesplot::mcmc_trace(posterior::subset_draws(draws, pars), pars = pars) +
     theme_bw() +
     
     labs(caption = job_name)
@@ -412,7 +412,7 @@ make_fit_plots <- function(round_id, x_pathogen, x_location, x_target, results_d
   ggsave(str_c(round_results, "/", job_name, "_plot_MCMC.png"), width = 14, height = 10)
   
   
-  p_pairs <- mcmc_pairs(posterior::subset_draws(draws, pars), pars = pars, off_diag_args = list(size = 0.3, alpha = 0.5))
+  p_pairs <- bayesplot::mcmc_pairs(posterior::subset_draws(draws, pars), pars = pars, off_diag_args = list(size = 0.3, alpha = 0.5))
   
   ggsave(str_c(round_results, "/", job_name, "_plot_MCMC_pairs.png"), p_pairs, width = 16, height = 16)
   

@@ -1,7 +1,6 @@
 
 library(tidyverse)
 library(tidybayes)
-library(bayesplot)
 library(patchwork)
 library(arrow)
 

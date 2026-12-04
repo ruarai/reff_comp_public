@@ -139,7 +139,7 @@ ggplot() +
   
   scale_fill_manual(
     name = "Public holiday name",
-    values = rep(scico::scico(8, palette = "romaO")[1:7], 30)
+    values = rep(c("#723957", "#8E4830", "#B48736", "#D6D388", "#ABDBC8", "#5EA5C6", "#54609A"), 30)
   ) +
   
   xlab(NULL) + ylab("Jurisdiction") +

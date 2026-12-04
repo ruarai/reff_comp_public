@@ -135,8 +135,10 @@ p_crps <- perf_summary |>
   geom_point(aes(x = horizon + 1, y = crps_log, colour = location),
              size = 0.8) +
   
-  ggokabeito::scale_colour_okabe_ito(order = c(1, 2, 3, 5, 6, 7, 8, 9, 4),
-                                     name = "Jurisdiction") +
+  scale_colour_manual(
+    values = c("#E69F00", "#56B4E9", "#009E73", "#0072B2", "#D55E00", "#CC79A7", "#999999", "#000000", "#F0E442"),
+    name = "Jurisdiction"
+  ) +
   
   coord_cartesian(ylim = c(-0, NA), xlim = c(1, 4)) +
   scale_x_continuous(breaks = c(1, 2, 3, 4)) +
@@ -169,8 +171,10 @@ p_skill <- perf_summary |>
   
   geom_hline(yintercept = 0.0, linetype = "44") +
   
-  ggokabeito::scale_colour_okabe_ito(order = c(1, 2, 3, 5, 6, 7, 8, 9, 4),
-                                     name = "Jurisdiction") +
+  scale_colour_manual(
+    values = c("#E69F00", "#56B4E9", "#009E73", "#0072B2", "#D55E00", "#CC79A7", "#999999", "#000000", "#F0E442"),
+    name = "Jurisdiction"
+  ) +
   
   coord_cartesian(ylim = c(-0.1, 0.7), xlim = c(1, 4)) +
   scale_x_continuous(breaks = c(1, 2, 3, 4)) +
@@ -201,8 +205,10 @@ p_skill <- perf_summary |>
   
   geom_hline(yintercept = 0.0, linetype = "44") +
   
-  ggokabeito::scale_colour_okabe_ito(order = c(1, 2, 3, 5, 6, 7, 8, 9, 4),
-                                     name = "Jurisdiction") +
+  scale_colour_manual(
+    values = c("#E69F00", "#56B4E9", "#009E73", "#0072B2", "#D55E00", "#CC79A7", "#999999", "#000000", "#F0E442"),
+    name = "Jurisdiction"
+  ) +
   
   coord_cartesian(ylim = c(-0.3, 0.7)) +
   

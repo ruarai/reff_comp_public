@@ -46,23 +46,20 @@ The holiday dates used in the study are hard-coded in [R/holidays.R](R/holidays.
 ## Requirements
 
 - R ≥ 4.5.0
-- The R packages below. `magick` needs the ImageMagick system libraries (`libmagick++-dev` on Debian/Ubuntu); it is only used to composite overlays onto Figs 1–3 after they are saved.
-- To fit the model: [CmdStan](https://mc-stan.org/cmdstanr/), installed through `cmdstanr`. The study was run on the University of Melbourne Spartan HPC cluster (Slurm), and a single fit takes roughly an hour or more with 4 cores.
+- To fit the model: [CmdStan](https://mc-stan.org/cmdstanr/), installed through `cmdstanr`. The study was run on the University of Melbourne SPARTAN HPC cluster (Slurm).
 
 ```r
-install.packages(c(
-  "tidyverse", "tidybayes", "bayesplot", "patchwork", "arrow", "fs", "glue",
-  "scales", "posterior", "matrixStats", "scoringRules", "distributional",
-  "fable", "fabletools", "tsibble", "ggdist", "ggtext", "ggh4x", "ggokabeito",
-  "RColorBrewer", "scico", "pammtools", "magick", "tinytable", "processx"
-))
-
-# Used for plotting credible-interval ribbons
+# Core packages (all figures and tables except Supp. Fig 12)
+install.packages(c("tidyverse", "tidybayes", "patchwork", "arrow", "ggtext", "pammtools"))
 remotes::install_github("idd-unit/fastribbon")
 
-# Only needed to fit the model
+# Model fitting and MCMC diagnostics (quick example, Supp. Fig 12, full pipeline)
+install.packages("bayesplot")
 install.packages("cmdstanr", repos = c("https://stan-dev.r-universe.dev", getOption("repos")))
 cmdstanr::install_cmdstan()
+
+# Full retrospective pipeline (scoring and random-walk baseline)
+install.packages(c("fable", "scoringRules"))
 ```
 
 Run all scripts from the repository root (for example, by opening `periodicgpcast.Rproj`).

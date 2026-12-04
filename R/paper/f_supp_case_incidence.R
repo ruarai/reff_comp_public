@@ -21,17 +21,17 @@ public_holidays <- get_public_holidays() |>
 
 plot_pathogen <- function(x_pathogen) {
   
-  y_lims <- plot_data |> 
-    group_by(pathogen, location) |> 
-    summarise(ylim_trend = max(value_trend) * 1.5) |> 
-    filter(pathogen == x_pathogen)
+  pathogen_data <- plot_data |> 
+    filter(pathogen == x_pathogen) |> 
+    mutate(
+      ylim_trend = max(value_trend) * 1.5,
+      value = if_else(between(value, 0, ylim_trend), value, NA),
+      value_trend_and_remainder = if_else(between(value_trend_and_remainder, 0, ylim_trend), value_trend_and_remainder, NA),
+      .by = location
+    )
   
-  
-  scales <- map(1:nrow(y_lims),
-                function(i) {
-                  scale_y_continuous(limits = c(0, y_lims$ylim_trend[[i]]))
-                }) |> 
-    `names<-`(y_lims$location)
+  y_lims <- pathogen_data |> 
+    reframe(y = c(0, ylim_trend[1]), .by = c(location, pathogen))
   
   
   ggplot() +
@@ -42,11 +42,13 @@ plot_pathogen <- function(x_pathogen) {
     geom_rect(aes(xmin = start_date - 0.5, xmax = end_date + 0.5, ymin = -Inf, ymax = Inf),
               school_holidays, alpha = 0.1) +
     
+    geom_blank(aes(x = ymd("2023-01-01"), y = y), y_lims) +
+    
     geom_line(aes(x = notification_date, y = value), alpha = 0.2,
-              plot_data |> filter(pathogen == x_pathogen)) +
+              pathogen_data) +
     
     geom_line(aes(x = notification_date, y = value_trend_and_remainder),
-              plot_data |> filter(pathogen == x_pathogen)) +
+              pathogen_data) +
     
     facet_wrap(~location * pathogen, ncol = 1, 
                labeller = \(x) label_value(x, multi_line = FALSE),
@@ -58,8 +60,6 @@ plot_pathogen <- function(x_pathogen) {
     xlab("Notification date") + ylab("Case incidence") +
     
     coord_cartesian(xlim = c(ymd("2023-01-01"), ymd("2026-01-01"))) +
-    
-    ggh4x::facetted_pos_scales(y = scales) +
     
     plot_theme_paper
 }

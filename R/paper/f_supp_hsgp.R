@@ -122,7 +122,7 @@ p_ex <- ggplot(plot_data_ex) +
   
   facet_wrap(~k_label, ncol = 3) +
   
-  ggokabeito::scale_colour_okabe_ito(name = "Kernel", order = c(5, 3)) +
+  scale_colour_manual(name = "Kernel", values = c("#0072B2", "#009E73")) +
   
   plot_theme_paper +
   
