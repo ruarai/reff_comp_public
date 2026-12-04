@@ -178,7 +178,7 @@ Figs 1 and 3 and Supp. Fig 6 read their posterior draws through `load_fit_trajec
 | `paper_figures/` | Rendered manuscript figures. |
 | `workflow.R`, `reporting.R`, `R/forecast_renewal.R`, `run_forecasts.slurm` | Operational real-time pipeline that submits weekly forecasts to the Forecasting Hub. Not needed for the manuscript. |
 | `R/mediaflux_integration.R` | Upload of results to University of Melbourne Mediaflux storage. |
-| `R/scratch/`, `R/plots/`, `R/presentation/`, `R/forecast_renewal_scratch.R`, `src/gp_renewal_sus.stan` | Exploratory model variants (hierarchical, immunity-based, locally periodic) and presentation plots. Not used in the manuscript, and many read data files that are not included. |
+| `R/scratch/`, `R/plots/`, `R/presentation/`, `R/forecast_renewal_scratch.R`, `src/gp_renewal_sus.stan` | Exploratory model variants (hierarchical, immunity-based, locally periodic) and presentation plots. Not used in the manuscript. |
 
 ## Citation
 
